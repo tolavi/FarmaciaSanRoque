@@ -1,0 +1,77 @@
+@model ListadoViewModel
+@{
+    ViewData["Title"] = "Pedidos a domicilio";
+    var hayBusqueda = !string.IsNullOrWhiteSpace(Model.Busqueda);
+}
+
+<h1>Pedidos a domicilio</h1>
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="aviso aviso-ok" role="status"><span aria-hidden="true">✔</span> @mensaje</div>
+}
+
+<div class="barra">
+    <form method="get" asp-action="Index" role="search" class="buscador">
+        <label for="q">Buscar por nombre del cliente</label>
+        <div class="buscador-fila">
+            <input id="q" name="q" type="search" value="@Model.Busqueda" placeholder="Ej.: María" autocomplete="off" />
+            <button type="submit" class="btn">Buscar</button>
+        </div>
+    </form>
+    <a class="btn btn-primario" asp-action="Crear">+ Nuevo pedido</a>
+</div>
+
+@if (hayBusqueda)
+{
+    <p class="filtro">Resultados para «<strong>@Model.Busqueda</strong>». <a asp-action="Index">Quitar búsqueda</a></p>
+}
+
+@if (Model.Pedidos.Count == 0)
+{
+    <p class="vacio">
+        @(hayBusqueda ? "Ningún pedido coincide con esa búsqueda." : "Todavía no hay pedidos registrados. Use «Nuevo pedido» para registrar el primero.")
+    </p>
+}
+else
+{
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th scope="col">Cliente</th>
+                <th scope="col">Medicamento</th>
+                <th scope="col" class="num">Cantidad</th>
+                <th scope="col">Hora de entrega</th>
+                <th scope="col">Receta</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var p in Model.Pedidos)
+        {
+            var clases = (p.RequiereReceta ? "con-receta " : "") + (p.Id == Model.NuevoId ? "nuevo" : "");
+            <tr class="@clases">
+                <td data-label="Cliente"><strong>@p.Cliente</strong></td>
+                <td data-label="Medicamento">@p.Medicamento</td>
+                <td data-label="Cantidad" class="num">@p.Cantidad</td>
+                <td data-label="Hora de entrega">@p.HoraEntrega?.ToString("HH:mm")</td>
+                <td data-label="Receta">
+                    @if (p.RequiereReceta)
+                    {
+                        <span class="etiqueta etiqueta-receta"><span aria-hidden="true">℞</span> Con receta</span>
+                        <small class="medico">Médico: @p.NombreMedico</small>
+                    }
+                    else
+                    {
+                        <span class="etiqueta">Sin receta</span>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+<p class="total">
+    Total de pedidos: <strong>@Model.Total</strong>
+    @if (hayBusqueda) { <span> · Mostrando @Model.Pedidos.Count</span> }
+</p>

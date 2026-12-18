@@ -1,0 +1,32 @@
+@{
+    var accion = ViewContext.RouteData.Values["action"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · Farmacia San Roque</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <header class="cabecera">
+        <div class="contenedor cabecera-fila">
+            <a class="marca" asp-controller="Pedidos" asp-action="Index"><span aria-hidden="true">✚</span> Farmacia San Roque</a>
+            <nav aria-label="Principal" class="menu">
+                <a asp-controller="Pedidos" asp-action="Index" aria-current="@(accion == "Index" ? "page" : null)">Pedidos</a>
+                <a asp-controller="Pedidos" asp-action="Crear" aria-current="@(accion == "Crear" ? "page" : null)">Nuevo pedido</a>
+            </nav>
+        </div>
+    </header>
+    <main id="contenido" class="contenedor">
+        @RenderBody()
+    </main>
+    <footer class="pie">
+        <div class="contenedor">Programación IV · UPDS · Valoración 01</div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

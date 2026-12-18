@@ -1,0 +1,137 @@
+:root {
+    --verde: #0b6e4f;
+    --verde-oscuro: #08523b;
+    --verde-claro: #e6f4ee;
+    --texto: #1c2b26;
+    --gris: #5a6b65;
+    --borde: #b9c7c1;
+    --fondo: #f5f8f7;
+    --error: #b3261e;
+    --error-fondo: #fdecea;
+    --receta: #8a4b00;
+    --receta-fondo: #fff1dc;
+}
+
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--texto);
+    background: var(--fondo);
+    line-height: 1.45;
+    display: flex; flex-direction: column; min-height: 100vh;
+}
+main { flex: 1; padding-top: 1rem; padding-bottom: 2rem; }
+h1 { font-size: 1.5rem; margin: .5rem 0 1rem; }
+.contenedor { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+
+.saltar { position: absolute; left: -9999px; }
+.saltar:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+
+.cabecera { background: var(--verde); color: #fff; }
+.cabecera-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding-top: .5rem; padding-bottom: .5rem; }
+.marca { color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.menu { display: flex; gap: .25rem; }
+.menu a { color: #fff; text-decoration: none; padding: .55rem .75rem; border-radius: 6px; }
+.menu a:hover { background: var(--verde-oscuro); }
+.menu a[aria-current="page"] { background: var(--verde-oscuro); font-weight: 600; }
+
+.pie { background: #e3ebe8; color: var(--gris); font-size: .85rem; padding: .75rem 0; }
+
+a { color: var(--verde-oscuro); }
+:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+
+/* Botones */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: .5rem 1.1rem;
+    font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+    color: var(--verde-oscuro); background: #fff; border: 2px solid var(--verde); border-radius: 8px;
+}
+.btn:hover { background: var(--verde-claro); }
+.btn-primario { color: #fff; background: var(--verde); }
+.btn-primario:hover { background: var(--verde-oscuro); }
+
+/* Avisos */
+.aviso { padding: .75rem 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 5px solid; }
+.aviso-ok { background: var(--verde-claro); border-color: var(--verde); }
+.aviso-error { background: var(--error-fondo); border-color: var(--error); color: #7a1912; }
+
+/* Formulario */
+.ayuda-general { color: var(--gris); margin-top: 0; }
+.req { font-size: .75rem; font-weight: 600; color: var(--receta); background: var(--receta-fondo); padding: .05rem .4rem; border-radius: 4px; margin-left: .35rem; vertical-align: middle; }
+.formulario fieldset { border: 1px solid var(--borde); border-radius: 10px; background: #fff; padding: .75rem 1rem 1rem; margin: 0 0 1rem; display: grid; gap: .9rem 1.25rem; grid-template-columns: 1fr; min-width: 0; }
+.formulario legend { font-weight: 700; padding: 0 .4rem; color: var(--verde-oscuro); }
+.campo { display: flex; flex-direction: column; gap: .25rem; min-width: 0; border: 0 !important; padding: 0 !important; margin: 0 !important; background: none !important; }
+.campo[hidden] { display: none; }
+.campo label, .radios legend { font-weight: 600; color: var(--texto); padding: 0; }
+.formulario input[type=text], .formulario input[type=tel], .formulario input[type=number],
+.formulario input[type=time], .formulario select, .buscador input {
+    width: 100%; min-height: 46px; padding: .5rem .7rem;
+    font: inherit; font-size: 1rem; color: var(--texto);
+    background: #fff; border: 2px solid var(--borde); border-radius: 8px;
+}
+.formulario input:focus, .formulario select:focus, .buscador input:focus { border-color: #1a73e8; }
+.ayuda { font-size: .85rem; color: var(--gris); }
+.error, .field-validation-error { font-size: .9rem; font-weight: 600; color: var(--error); }
+.field-validation-error::before { content: "⚠ "; }
+.input-validation-error { border-color: var(--error) !important; background: var(--error-fondo) !important; }
+.radios { display: flex !important; flex-direction: row; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.radios legend { float: none; width: 100%; margin: 0 0 .15rem; }
+.opcion { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 1rem; border: 2px solid var(--borde); border-radius: 8px; background: #fff; font-weight: 600; cursor: pointer; }
+.opcion input { width: 1.2rem; height: 1.2rem; accent-color: var(--verde); }
+.opcion:has(input:checked) { border-color: var(--verde); background: var(--verde-claro); }
+.acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+.acciones .btn-primario { flex: 1 1 200px; }
+
+/* Listado */
+.barra { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .75rem 1rem; margin-bottom: 1rem; }
+.buscador { flex: 1 1 280px; max-width: 460px; }
+.buscador label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.buscador-fila { display: flex; gap: .5rem; }
+.filtro { margin: 0 0 .75rem; }
+.vacio { background: #fff; border: 1px dashed var(--borde); border-radius: 10px; padding: 1.5rem 1rem; text-align: center; color: var(--gris); }
+.tabla { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--borde); border-radius: 10px; overflow: hidden; }
+.tabla th, .tabla td { text-align: left; padding: .7rem .8rem; border-bottom: 1px solid #dfe7e3; vertical-align: top; }
+.tabla th { background: var(--verde-claro); font-size: .9rem; }
+.tabla .num { text-align: right; }
+.tabla tr.con-receta td:first-child { border-left: 6px solid #d98a1c; }
+.tabla tr.nuevo { background: #fffbe0; }
+.etiqueta { display: inline-block; font-size: .85rem; font-weight: 700; padding: .15rem .55rem; border-radius: 999px; background: #e8eeeb; color: var(--gris); }
+.etiqueta-receta { background: var(--receta-fondo); color: var(--receta); border: 1px solid #d98a1c; }
+.medico { display: block; color: var(--gris); margin-top: .2rem; }
+.total { margin: .75rem 0 0; padding: .6rem .9rem; background: #e3ebe8; border-radius: 8px; }
+
+/* Celular: cada pedido se convierte en una tarjeta */
+@media (max-width: 640px) {
+    h1 { font-size: 1.3rem; }
+    .btn-primario.nuevo-top, .barra > .btn { width: 100%; }
+    .tabla, .tabla tbody { display: block; border: 0; background: none; }
+    .tabla thead { position: absolute; left: -9999px; }
+    .tabla tr { display: block; background: #fff; border: 1px solid var(--borde); border-radius: 10px; margin-bottom: .75rem; overflow: hidden; }
+    .tabla tr.con-receta { border-left: 6px solid #d98a1c; }
+    .tabla tr.con-receta td:first-child { border-left: 0; }
+    .tabla td { display: flex; justify-content: space-between; gap: 1rem; text-align: right; border-bottom: 1px solid #eef2f0; padding: .5rem .8rem; }
+    .tabla td:last-child { border-bottom: 0; }
+    .tabla td::before { content: attr(data-label); font-weight: 600; color: var(--gris); text-align: left; flex: none; }
+    .tabla .num { text-align: right; }
+    .medico { text-align: right; }
+}
+
+/* Computadora: campos cortos de dos en dos */
+@media (min-width: 700px) {
+    .formulario fieldset { grid-template-columns: 1fr 1fr; }
+    .formulario legend { grid-column: 1 / -1; }
+    .campo-ancho { grid-column: 1 / -1; }
+}
+
+/* Ajustes finos */
+.opcion { flex: 0 0 auto; min-width: 96px; justify-content: center; white-space: nowrap; }
+.etiqueta { white-space: nowrap; }
+@media (max-width: 640px) {
+    .tabla td[data-label="Receta"] { flex-direction: column; align-items: flex-end; gap: .25rem; }
+    .tabla td[data-label="Receta"]::before { align-self: flex-start; }
+    .tabla td[data-label="Receta"] { display: grid; grid-template-columns: auto 1fr; align-items: start; justify-items: end; }
+    .tabla td[data-label="Receta"] .medico { grid-column: 2; margin: 0; }
+}

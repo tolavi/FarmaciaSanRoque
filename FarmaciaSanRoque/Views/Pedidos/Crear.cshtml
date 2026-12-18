@@ -1,0 +1,100 @@
+@model Pedido
+@{
+    ViewData["Title"] = "Nuevo pedido";
+}
+
+<h1>Nuevo pedido a domicilio</h1>
+<p class="ayuda-general">Los campos marcados como <span class="req">obligatorio</span> deben llenarse. Puede avanzar con la tecla Tab.</p>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="aviso aviso-error" role="alert">
+        <span aria-hidden="true">⚠</span> El pedido no se guardó. Revise los campos marcados en rojo; lo que ya escribió se conserva.
+    </div>
+}
+
+<form asp-action="Crear" method="post" class="formulario" novalidate>
+
+    <fieldset>
+        <legend>Datos del cliente</legend>
+
+        <div class="campo">
+            <label asp-for="Cliente">Cliente <span class="req">obligatorio</span></label>
+            <input asp-for="Cliente" type="text" autofocus autocomplete="off" aria-describedby="ayuda-cliente" />
+            <span id="ayuda-cliente" class="ayuda">Nombre y apellido. Ej.: María Rojas</span>
+            <span asp-validation-for="Cliente" class="error"></span>
+        </div>
+
+        <div class="campo">
+            <label asp-for="Celular">Celular <span class="req">obligatorio</span></label>
+            <input asp-for="Celular" type="tel" inputmode="numeric" autocomplete="off" aria-describedby="ayuda-celular" />
+            <span id="ayuda-celular" class="ayuda">8 dígitos, sin espacios, empieza con 6 o 7. Ej.: 71234567</span>
+            <span asp-validation-for="Celular" class="error"></span>
+        </div>
+
+        <div class="campo campo-ancho">
+            <label asp-for="Direccion">Dirección de entrega <span class="req">obligatorio</span></label>
+            <input asp-for="Direccion" type="text" autocomplete="off" aria-describedby="ayuda-direccion" />
+            <span id="ayuda-direccion" class="ayuda">Calle, número y barrio. Máximo 120 caracteres. Ej.: Av. Cañoto 245, Equipetrol</span>
+            <span asp-validation-for="Direccion" class="error"></span>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Pedido</legend>
+
+        <div class="campo">
+            <label asp-for="Medicamento">Medicamento <span class="req">obligatorio</span></label>
+            <select asp-for="Medicamento">
+                <option value="">Elija un medicamento…</option>
+                @foreach (var med in Catalogo.Medicamentos)
+                {
+                    <option value="@med" selected="@(Model.Medicamento == med)">@med</option>
+                }
+            </select>
+            <span asp-validation-for="Medicamento" class="error"></span>
+        </div>
+
+        <div class="campo">
+            <label asp-for="Cantidad">Cantidad <span class="req">obligatorio</span></label>
+            <input asp-for="Cantidad" type="number" inputmode="numeric" aria-describedby="ayuda-cantidad" />
+            <span id="ayuda-cantidad" class="ayuda">Entero entre 1 y 20</span>
+            <span asp-validation-for="Cantidad" class="error"></span>
+        </div>
+
+        <fieldset class="campo campo-ancho radios">
+            <legend>¿Requiere receta? <span class="req">obligatorio</span></legend>
+            <label class="opcion"><input type="radio" name="RequiereReceta" value="true" checked="@Model.RequiereReceta" /> Sí</label>
+            <label class="opcion"><input type="radio" name="RequiereReceta" value="false" checked="@(!Model.RequiereReceta)" /> No</label>
+        </fieldset>
+
+        <div id="bloque-medico" class="campo campo-ancho" hidden="@(!Model.RequiereReceta)">
+            <label asp-for="NombreMedico">Nombre del médico <span class="req">obligatorio</span></label>
+            <input asp-for="NombreMedico" type="text" autocomplete="off" aria-describedby="ayuda-medico" />
+            <span id="ayuda-medico" class="ayuda">Quien firmó la receta. Ej.: Dr. Carlos Vaca</span>
+            <span asp-validation-for="NombreMedico" class="error"></span>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Entrega</legend>
+
+        <div class="campo">
+            <label asp-for="HoraEntrega">Hora de entrega <span class="req">obligatorio</span></label>
+            <input asp-for="HoraEntrega" type="time"
+                   value="@(Model.HoraEntrega?.ToString("HH:mm"))" aria-describedby="ayuda-hora" />
+            <span id="ayuda-hora" class="ayuda">Entre 08:00 y 21:00</span>
+            <span asp-validation-for="HoraEntrega" class="error"></span>
+        </div>
+    </fieldset>
+
+    <div class="acciones">
+        <button type="submit" class="btn btn-primario">Guardar pedido</button>
+        <a class="btn" asp-action="Index">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/pedido.js" asp-append-version="true"></script>
+}
